@@ -1,6 +1,6 @@
 import java.util.Scanner;
 
-public class GameLibrary2 {
+public class GameLibrary {
     static String[] gameList = new String[100];
     static int jumlahGame = 0;
 
@@ -13,9 +13,8 @@ public class GameLibrary2 {
             System.out.println("1. Tambah Game");
             System.out.println("2. Lihat Daftar Game");
             System.out.println("3. Cari Game");
-            System.out.println("4. Edit Nama Game");
-            System.out.println("5. Hapus Game");
-            System.out.println("6. Keluar");
+            System.out.println("4. Lihat Total Game");
+            System.out.println("5. Keluar");
             System.out.print("Pilih menu: ");
             pilihan = in.nextInt();
             in.nextLine();
@@ -28,116 +27,63 @@ public class GameLibrary2 {
                     tampilkanGame();
                     break;
                 case 3:
-                    cariGame(in);
+                    System.out.print("Masukkan judul game yang ingin dicari: ");
+                    String cari = in.nextLine();
+                    boolean ditemukan = cariGame(cari);
+                    if (ditemukan) {
+                        System.out.println("Game \"" + cari + "\" ditemukan di library!");
+                    } else {
+                        System.out.println("Game \"" + cari + "\" tidak ditemukan.");
+                    }
                     break;
                 case 4:
-                    editGame(in);
+                    int total = getTotalGame(); // memanggil function dengan return value
+                    System.out.println("Total game di library: " + total);
                     break;
                 case 5:
-                    hapusGame(in);
-                    break;
-                case 6:
                     System.out.println("Keluar dari program...");
                     break;
                 default:
-                    System.out.println("Pilihan tidak valid.");
+                    System.out.println("Pilihan tidak valid, coba lagi!");
             }
-
-        } while (pilihan != 6);
+        } while (pilihan != 5);
 
         in.close();
     }
 
-    // Tambah game
+    // Function (void) untuk menambah game
     public static void tambahGame(Scanner in) {
         System.out.print("\nMasukkan judul game: ");
         String game = in.nextLine();
-
-        if (game.isEmpty()) {
-            System.out.println("Judul tidak boleh kosong.");
-            return;
-        }
-
         gameList[jumlahGame] = game;
         jumlahGame++;
-        System.out.println("Game \"" + game + "\" berhasil ditambahkan.");
+        System.out.println("Game \"" + game + "\" berhasil ditambahkan ke library!");
     }
 
-    // Lihat daftar game
+    // Function (void) untuk menampilkan daftar game
     public static void tampilkanGame() {
-        System.out.println("\n=== DAFTAR GAME ===");
-
+        System.out.println("\n=== DAFTAR GAME DALAM LIBRARY ===");
         if (jumlahGame == 0) {
             System.out.println("Belum ada game yang ditambahkan.");
-            return;
-        }
-
-        for (int i = 0; i < jumlahGame; i++) {
-            System.out.println((i + 1) + ". " + gameList[i]);
-        }
-    }
-
-    // Cari game berdasarkan nama
-    public static void cariGame(Scanner in) {
-        System.out.print("\nMasukkan nama game yang dicari: ");
-        String keyword = in.nextLine().toLowerCase();
-        boolean ditemukan = false;
-
-        for (int i = 0; i < jumlahGame; i++) {
-            if (gameList[i].toLowerCase().contains(keyword)) {
-                System.out.println("Ditemukan: " + (i + 1) + ". " + gameList[i]);
-                ditemukan = true;
+        } else {
+            for (int i = 0; i < jumlahGame; i++) {
+                System.out.println((i + 1) + ". " + gameList[i]);
             }
         }
-
-        if (!ditemukan) {
-            System.out.println("Game tidak ditemukan.");
-        }
     }
 
-    // Edit nama game
-    public static void editGame(Scanner in) {
-        tampilkanGame();
-
-        if (jumlahGame == 0) return;
-
-        System.out.print("\nMasukkan nomor game yang ingin diedit: ");
-        int nomor = in.nextInt();
-        in.nextLine();
-
-        if (nomor < 1 || nomor > jumlahGame) {
-            System.out.println("Nomor tidak valid.");
-            return;
-        }
-
-        System.out.print("Masukkan nama baru: ");
-        String namaBaru = in.nextLine();
-        gameList[nomor - 1] = namaBaru;
-        System.out.println("Game berhasil diubah menjadi \"" + namaBaru + "\".");
+    // Function (returning value) untuk menghitung total game
+    public static int getTotalGame() {
+        return jumlahGame; // fungsi mengembalikan nilai int
     }
 
-    // Hapus game
-    public static void hapusGame(Scanner in) {
-        tampilkanGame();
-
-        if (jumlahGame == 0) return;
-
-        System.out.print("\nMasukkan nomor game yang ingin dihapus: ");
-        int nomor = in.nextInt();
-        in.nextLine();
-
-        if (nomor < 1 || nomor > jumlahGame) {
-            System.out.println("Nomor tidak valid.");
-            return;
+    // Function (returning value + parameter) untuk mencari game
+    public static boolean cariGame(String namaGame) {
+        for (int i = 0; i < jumlahGame; i++) {
+            if (gameList[i].equalsIgnoreCase(namaGame)) {
+                return true;
+            }
         }
-
-        String gameDihapus = gameList[nomor - 1];
-
-        for (int i = nomor - 1; i < jumlahGame - 1; i++) {
-            gameList[i] = gameList[i + 1];
-        }
-        jumlahGame--;
-
-        System.out.println("Game \"" + gameDihapus + "\" berhasil dihapus.");
+        return false;
     }
 }
